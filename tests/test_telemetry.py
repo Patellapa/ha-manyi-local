@@ -54,27 +54,62 @@ class FakeSession:
         registers = {
             109: 520,
             110: 65516,
+            111: 16,
             113: 85,
             114: 99,
+            15217: 0,
+            15218: 7797,
             15205: 3500,
             15206: 520,
             15207: 12,
             15208: 600,
             15209: 40,
+            16217: 0,
+            16218: 0,
             16205: 3200,
             16206: 510,
             16207: 20,
             16208: 700,
             16209: 42,
+            25201: 2,
+            25202: 230,
+            25203: 12000,
             25205: 520,
             25206: 2300,
+            25207: 2300,
+            25211: 12,
             25210: 123,
             25212: 40,
+            25213: 183,
+            25214: 65516,
             25215: 850,
+            25217: 394,
+            25218: 0,
+            25219: 222,
+            25221: 348,
+            25222: 0,
+            25223: 251,
+            25225: 5000,
+            25226: 0,
             25216: 0,
             25233: 45,
+            25234: 32,
+            25235: 28,
+            25245: 0,
+            25246: 0,
+            25247: 0,
+            25248: 8861,
+            25249: 1,
+            25250: 250,
+            25251: 0,
+            25252: 102,
+            25253: 0,
+            25254: 7564,
+            25255: 0,
+            25256: 8861,
             25273: 65500,
             25274: 22,
+            25277: 12000,
         }
         return [registers.get(address, 0) for address in range(start, start + count)]
 
@@ -84,21 +119,62 @@ def test_read_values_preserves_sources_and_calculates_only_documented_estimates(
     config = next(iter(hub.configs.values()))
     values = asyncio.run(hub._read_values(FakeSession(), config))
 
+    assert values["work_state"] == "OffGrid"
     assert values["inverter_output_voltage"] == 230
+    assert values["grid_voltage"] == 230
     assert values["inverter_current"] == 12.3
+    assert values["grid_current"] == 1.2
     assert values["load_current"] == 4
+    assert values["inverter_power"] == 183
+    assert values["grid_power"] == -20
     assert values["ac_output_power"] == 850
+    assert values["inverter_apparent_power"] == 394
+    assert values["grid_apparent_power"] == 0
+    assert values["load_apparent_power"] == 222
+    assert values["inverter_reactive_power"] == 348
+    assert values["grid_reactive_power"] == 0
+    assert values["load_reactive_power"] == 251
+    assert values["inverter_frequency"] == 50
+    assert values["grid_frequency"] == 0
     assert values["inverter_temperature"] == 45
+    assert values["transformer_temperature"] == 32
+    assert values["dc_radiator_temperature"] == 28
     assert values["mppt1_pv_voltage"] == 350
     assert values["mppt1_charger_current"] == 1.2
     assert values["mppt1_charger_power"] == 600
     assert values["mppt1_estimated_output_power"] == 62.4
+    assert values["mppt1_accumulated_energy"] == 779.7
+    assert values["mppt2_accumulated_energy"] == 0
+    assert values["pv_total_charger_power"] == 1300
+    assert values["pv_cumulative_energy"] == 779.7
     assert values["bms_battery_voltage"] == 52
     assert values["bms_battery_current"] == -2
+    assert values["bms_battery_temperature"] == 16
     assert values["inverter_battery_power"] == -36
     assert values["bms_soc"] == 85
     assert values["bms_soh"] == 99
     assert values["bms_calculated_power"] == -104
+    assert values["rated_power"] == 12000
+    assert values["battery_charged_energy"] == 0
+    assert values["battery_discharged_energy"] == 886.1
+    assert values["grid_imported_energy"] == 1025
+    assert values["grid_exported_energy"] == 10.2
+    assert values["load_energy"] == 756.4
+    assert values["self_use_energy"] == 886.1
+
+
+def test_unknown_work_state_is_reported_without_guessing():
+    class UnknownWorkStateSession(FakeSession):
+        async def read_holding(self, start, count):
+            if start == 25201:
+                return [99, 230, 12000]
+            return await super().read_holding(start, count)
+
+    hub = make_hub()
+    config = next(iter(hub.configs.values()))
+    values = asyncio.run(hub._read_values(UnknownWorkStateSession(), config))
+
+    assert values["work_state"] == "unknown_99"
 
 
 def test_unavailable_register_blocks_do_not_become_zero():
@@ -127,7 +203,7 @@ def test_disconnected_bms_default_soh_is_not_published():
     values = asyncio.run(hub._read_values(DisconnectedBmsSession(), config))
 
     for key in ("bms_battery_voltage", "bms_battery_current", "bms_soc",
-                "bms_soh", "bms_calculated_power"):
+                "bms_battery_temperature", "bms_soh", "bms_calculated_power"):
         assert values[key] is None
     assert values["inverter_output_voltage"] == 230
 

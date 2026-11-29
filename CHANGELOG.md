@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.5
+
+- Expand live telemetry to 50 sensors per inverter, including BMS temperature, grid measurements, operating state, additional temperatures, apparent/reactive power and cumulative energy counters.
+- Add PV total charger power and cumulative PV energy derived from the two MPPT channels.
+- Decode accumulated energy high/low register pairs using the documented 1000 kWh and 0.1 kWh units.
+- Clarify sensor names for shared battery-bank BMS readings versus per-inverter measurements and counters.
+- Document that the inverter's default SOH of 100% is suppressed when BMS voltage register 109 is zero.
+- Document that the SmartValue software-version field has no register mapping in the current protocol reference.
+
 ## 0.2.4
 
 - Keep the last complete measurements visible during dongle outages and reconnects; retain settings on failed refreshes.

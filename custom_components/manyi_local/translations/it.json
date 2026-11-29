@@ -47,28 +47,109 @@
         "name": "[16206 × 16207] Stima uscita caricatore MPPT 2"
       },
       "bms_battery_voltage": {
-        "name": "[109] Tensione batteria da BMS"
+        "name": "[109] Tensione totale banco batteria da BMS"
       },
       "bms_battery_current": {
-        "name": "[110] Corrente batteria da BMS"
+        "name": "[110] Corrente totale banco batteria da BMS"
       },
       "inverter_battery_power": {
-        "name": "[25273] Potenza batteria da inverter"
+        "name": "[25273] Potenza batteria del singolo inverter"
       },
       "inverter_battery_voltage": {
-        "name": "[25205] Tensione batteria da inverter"
+        "name": "[25205] Tensione batteria misurata dal singolo inverter"
       },
       "inverter_battery_current": {
-        "name": "[25274] Corrente batteria da inverter"
+        "name": "[25274] Corrente batteria del singolo inverter"
       },
       "bms_soc": {
-        "name": "[113] SOC da BMS"
+        "name": "[113] SOC totale banco da BMS"
       },
       "bms_soh": {
-        "name": "[114] SOH da BMS"
+        "name": "[114] SOH banco da BMS"
       },
       "bms_calculated_power": {
-        "name": "[109 × 110] Potenza calcolata BMS (V × A)"
+        "name": "[109 × 110] Potenza totale banco calcolata da BMS (V × A)"
+      },
+      "work_state": {
+        "name": "[25201] Stato operativo inverter"
+      },
+      "grid_voltage": {
+        "name": "[25207] Tensione rete"
+      },
+      "grid_current": {
+        "name": "[25211] Corrente rete"
+      },
+      "inverter_power": {
+        "name": "[25213] Potenza attiva inverter"
+      },
+      "grid_power": {
+        "name": "[25214] Potenza attiva rete"
+      },
+      "inverter_apparent_power": {
+        "name": "[25217] Potenza apparente inverter"
+      },
+      "grid_apparent_power": {
+        "name": "[25218] Potenza apparente rete"
+      },
+      "load_apparent_power": {
+        "name": "[25219] Potenza apparente carico"
+      },
+      "inverter_reactive_power": {
+        "name": "[25221] Potenza reattiva inverter"
+      },
+      "grid_reactive_power": {
+        "name": "[25222] Potenza reattiva rete"
+      },
+      "load_reactive_power": {
+        "name": "[25223] Potenza reattiva carico"
+      },
+      "inverter_frequency": {
+        "name": "[25225] Frequenza inverter"
+      },
+      "grid_frequency": {
+        "name": "[25226] Frequenza rete"
+      },
+      "transformer_temperature": {
+        "name": "[25234] Temperatura trasformatore"
+      },
+      "dc_radiator_temperature": {
+        "name": "[25235] Temperatura radiatore DC"
+      },
+      "rated_power": {
+        "name": "[25277] Potenza nominale attiva del singolo inverter"
+      },
+      "battery_charged_energy": {
+        "name": "[25245-25246] Energia batteria caricata accumulata per inverter"
+      },
+      "battery_discharged_energy": {
+        "name": "[25247-25248] Energia batteria scaricata accumulata per inverter"
+      },
+      "grid_imported_energy": {
+        "name": "[25249-25250] Energia accumulata prelevata da rete"
+      },
+      "grid_exported_energy": {
+        "name": "[25251-25252] Energia accumulata immessa in rete"
+      },
+      "load_energy": {
+        "name": "[25253-25254] Energia accumulata carico"
+      },
+      "self_use_energy": {
+        "name": "[25255-25256] Energia accumulata autoconsumo"
+      },
+      "bms_battery_temperature": {
+        "name": "[111] Temperatura batteria rilevata dal BMS condiviso"
+      },
+      "mppt1_accumulated_energy": {
+        "name": "[15217-15218] Energia PV accumulata MPPT 1"
+      },
+      "mppt2_accumulated_energy": {
+        "name": "[16217-16218] Energia PV accumulata MPPT 2"
+      },
+      "pv_total_charger_power": {
+        "name": "[15208 + 16208] Potenza PV totale MPPT1+MPPT2 del singolo inverter"
+      },
+      "pv_cumulative_energy": {
+        "name": "[15217-15218 + 16217-16218] Energia PV MPPT1+MPPT2 accumulata per inverter"
       },
       "setting_10101": {
         "name": "[10101] Codice abilitazione caricatore PV"

@@ -25,6 +25,15 @@ from .transport import CollectorSession, close_writer, request_callback
 _LOGGER = logging.getLogger(__name__)
 _RETRY_SECONDS = 30
 _READ_GAP_SECONDS = 0.15
+_WORK_STATES = {
+    0: "PowerOn",
+    1: "SelfTest",
+    2: "OffGrid",
+    3: "Grid-Tie",
+    4: "ByPass",
+    5: "Stop",
+    6: "Grid charging",
+}
 
 
 @dataclass(frozen=True)
@@ -285,11 +294,20 @@ class ManyiHub:
         return result
 
     async def _read_values(self, session: CollectorSession, config: CollectorConfig) -> dict:
-        core = await self._read_words(session, config, 25205, 12)
-        temperature = await self._read_words(session, config, 25233, 1)
+        device = await self._read_words(session, config, 25201, 3)
+        core = await self._read_words(session, config, 25205, 15)
+        reactive = await self._read_words(session, config, 25221, 3)
+        frequency = await self._read_words(session, config, 25225, 2)
+        temperatures = await self._read_words(session, config, 25233, 3)
+        energy = await self._read_words(session, config, 25245, 12)
         battery = await self._read_words(session, config, 25273, 2)
+        rated_power = await self._read_words(session, config, 25277, 1)
         mppt = {
             channel: await self._read_words(session, config, base + 5, 5)
+            for channel, base in ((1, 15200), (2, 16200))
+        }
+        mppt_energy = {
+            channel: await self._read_words(session, config, base + 17, 2)
             for channel, base in ((1, 15200), (2, 16200))
         }
         bms = await self._read_words(session, config, 109, 6)
@@ -300,16 +318,39 @@ class ManyiHub:
             bms = None
 
         values = {
+            "work_state": _enum_metric(device, 0, _WORK_STATES),
             "inverter_output_voltage": _metric(core, 1, 0.1),
+            "grid_voltage": _metric(core, 2, 0.1),
             "inverter_current": _metric(core, 5, 0.1),
+            "grid_current": _metric(core, 6, 0.1),
             "load_current": _metric(core, 7, 0.1),
+            "inverter_power": _metric(core, 8),
+            "grid_power": _metric(core, 9, signed=True),
             "ac_output_power": _metric(core, 10, signed=True),
-            "inverter_temperature": _metric(temperature, 0, signed=True),
+            "inverter_apparent_power": _metric(core, 12),
+            "grid_apparent_power": _metric(core, 13),
+            "load_apparent_power": _metric(core, 14),
+            "inverter_reactive_power": _metric(reactive, 0, signed=True),
+            "grid_reactive_power": _metric(reactive, 1, signed=True),
+            "load_reactive_power": _metric(reactive, 2, signed=True),
+            "inverter_frequency": _metric(frequency, 0, 0.01),
+            "grid_frequency": _metric(frequency, 1, 0.01),
+            "inverter_temperature": _metric(temperatures, 0, signed=True),
+            "transformer_temperature": _metric(temperatures, 1, signed=True),
+            "dc_radiator_temperature": _metric(temperatures, 2, signed=True),
+            "battery_charged_energy": _accumulated_energy(energy, 0),
+            "battery_discharged_energy": _accumulated_energy(energy, 2),
+            "grid_imported_energy": _accumulated_energy(energy, 4),
+            "grid_exported_energy": _accumulated_energy(energy, 6),
+            "load_energy": _accumulated_energy(energy, 8),
+            "self_use_energy": _accumulated_energy(energy, 10),
             "inverter_battery_power": _metric(battery, 0, signed=True),
             "inverter_battery_voltage": _metric(core, 0, 0.1),
             "inverter_battery_current": _metric(battery, 1, signed=True),
+            "rated_power": _metric(rated_power, 0),
             "bms_battery_voltage": _metric(bms, 0, 0.1),
             "bms_battery_current": _metric(bms, 1, 0.1, signed=True),
+            "bms_battery_temperature": _metric(bms, 2, signed=True),
             "bms_soc": _metric(bms, 4),
             "bms_soh": _metric(bms, 5),
         }
@@ -325,6 +366,9 @@ class ManyiHub:
             values[prefix + "charger_current"] = _metric(words, 2, 0.1)
             values[prefix + "charger_power"] = _metric(words, 3)
             values[prefix + "radiator_temperature"] = _metric(words, 4, signed=True)
+            values[prefix + "accumulated_energy"] = _accumulated_energy(
+                mppt_energy[channel], 0
+            )
             mppt_voltage = values[prefix + "battery_voltage"]
             charge_current = values[prefix + "charger_current"]
             values[prefix + "estimated_output_power"] = (
@@ -332,7 +376,34 @@ class ManyiHub:
                 if mppt_voltage is not None and charge_current is not None
                 else None
             )
+        mppt1_power = values["mppt1_charger_power"]
+        mppt2_power = values["mppt2_charger_power"]
+        values["pv_total_charger_power"] = (
+            round(mppt1_power + mppt2_power, 2)
+            if mppt1_power is not None and mppt2_power is not None
+            else None
+        )
+        mppt1_energy = values["mppt1_accumulated_energy"]
+        mppt2_energy = values["mppt2_accumulated_energy"]
+        values["pv_cumulative_energy"] = (
+            round(mppt1_energy + mppt2_energy, 1)
+            if mppt1_energy is not None and mppt2_energy is not None
+            else None
+        )
         return values
+
+
+def _enum_metric(words: list[int] | None, offset: int, labels: dict[int, str]) -> str | None:
+    value = _metric(words, offset)
+    if value is None:
+        return None
+    return labels.get(int(value), f"unknown_{value}")
+
+
+def _accumulated_energy(words: list[int] | None, offset: int) -> float | None:
+    if words is None:
+        return None
+    return round(words[offset] * 1000 + words[offset + 1] * 0.1, 1)
 
 
 def _metric(words: list[int] | None, offset: int, scale: float = 1,

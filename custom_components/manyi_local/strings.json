@@ -47,28 +47,109 @@
         "name": "[16206 × 16207] MPPT 2 estimated charger output"
       },
       "bms_battery_voltage": {
-        "name": "[109] Battery voltage from BMS"
+        "name": "[109] Total battery-bank voltage from BMS"
       },
       "bms_battery_current": {
-        "name": "[110] Battery current from BMS"
+        "name": "[110] Total battery-bank current from BMS"
       },
       "inverter_battery_power": {
-        "name": "[25273] Battery power from inverter"
+        "name": "[25273] Battery power from this inverter"
       },
       "inverter_battery_voltage": {
-        "name": "[25205] Battery voltage from inverter"
+        "name": "[25205] Battery voltage measured by this inverter"
       },
       "inverter_battery_current": {
-        "name": "[25274] Battery current from inverter"
+        "name": "[25274] Battery current from this inverter"
       },
       "bms_soc": {
-        "name": "[113] SOC from BMS"
+        "name": "[113] Total battery-bank SOC from BMS"
       },
       "bms_soh": {
-        "name": "[114] SOH from BMS"
+        "name": "[114] Battery-bank SOH from BMS"
       },
       "bms_calculated_power": {
-        "name": "[109 × 110] Calculated BMS power (V × A)"
+        "name": "[109 × 110] Total battery-bank power calculated from BMS (V × A)"
+      },
+      "work_state": {
+        "name": "[25201] Inverter work state"
+      },
+      "grid_voltage": {
+        "name": "[25207] Grid voltage"
+      },
+      "grid_current": {
+        "name": "[25211] Grid current"
+      },
+      "inverter_power": {
+        "name": "[25213] Inverter active power"
+      },
+      "grid_power": {
+        "name": "[25214] Grid active power"
+      },
+      "inverter_apparent_power": {
+        "name": "[25217] Inverter apparent power"
+      },
+      "grid_apparent_power": {
+        "name": "[25218] Grid apparent power"
+      },
+      "load_apparent_power": {
+        "name": "[25219] Load apparent power"
+      },
+      "inverter_reactive_power": {
+        "name": "[25221] Inverter reactive power"
+      },
+      "grid_reactive_power": {
+        "name": "[25222] Grid reactive power"
+      },
+      "load_reactive_power": {
+        "name": "[25223] Load reactive power"
+      },
+      "inverter_frequency": {
+        "name": "[25225] Inverter frequency"
+      },
+      "grid_frequency": {
+        "name": "[25226] Grid frequency"
+      },
+      "transformer_temperature": {
+        "name": "[25234] Transformer temperature"
+      },
+      "dc_radiator_temperature": {
+        "name": "[25235] DC radiator temperature"
+      },
+      "rated_power": {
+        "name": "[25277] Rated active power of this inverter"
+      },
+      "battery_charged_energy": {
+        "name": "[25245-25246] Battery charged energy accumulated by this inverter"
+      },
+      "battery_discharged_energy": {
+        "name": "[25247-25248] Battery discharged energy accumulated by this inverter"
+      },
+      "grid_imported_energy": {
+        "name": "[25249-25250] Accumulated grid import energy"
+      },
+      "grid_exported_energy": {
+        "name": "[25251-25252] Accumulated grid export energy"
+      },
+      "load_energy": {
+        "name": "[25253-25254] Accumulated load energy"
+      },
+      "self_use_energy": {
+        "name": "[25255-25256] Accumulated self-use energy"
+      },
+      "bms_battery_temperature": {
+        "name": "[111] Battery temperature reported by shared BMS"
+      },
+      "mppt1_accumulated_energy": {
+        "name": "[15217-15218] MPPT 1 accumulated PV energy"
+      },
+      "mppt2_accumulated_energy": {
+        "name": "[16217-16218] MPPT 2 accumulated PV energy"
+      },
+      "pv_total_charger_power": {
+        "name": "[15208 + 16208] Total PV power, MPPT1+MPPT2 on this inverter"
+      },
+      "pv_cumulative_energy": {
+        "name": "[15217-15218 + 16217-16218] PV energy, MPPT1+MPPT2 accumulated by this inverter"
       },
       "setting_10101": {
         "name": "[10101] PV charger enable code"

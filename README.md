@@ -61,14 +61,33 @@ does not arrive, the session is closed and the log reports
 
 ## Entities
 
-Each inverter provides 23 sensors:
+Each inverter provides 50 live telemetry sensors:
 
-- 5 inverter measurements;
-- 5 measurements for each of MPPT1 and MPPT2;
-- 8 battery measurements, retaining BMS and inverter sources separately.
+- inverter and grid voltage/current/power, apparent/reactive power, frequencies,
+  operating state, rated power and inverter/transformer/DC temperatures;
+- 6 measurements for each of MPPT1 and MPPT2, including accumulated energy;
+- BMS voltage/current/temperature/SOC/SOH and inverter battery measurements;
+- accumulated battery, grid, load and self-use energy;
+- total PV charger power and cumulative PV energy.
 
-The estimated MPPT output power and calculated BMS power are derived values.
-Missing registers remain unavailable; they are not reported as zero.
+The total PV power, cumulative PV energy and BMS power are derived values.
+Accumulated-energy registers combine a high word in 1000 kWh units with a low
+word in 0.1 kWh units. Missing registers remain unavailable; they are not
+reported as zero. The SmartValue software-version value is not included because
+the current protocol reference does not document its register. The PV charger
+enable setting is exposed as its documented raw code; its ON/OFF encoding is
+not specified in the current reference.
+
+Battery labels distinguish inverter-local voltage/current/power and energy
+counters from BMS readings. The screenshots supplied for a two-inverter system
+show the BMS current as a shared bank total on both devices, while each
+inverter reports its own battery current and power; do not sum the repeated
+BMS values across inverter entities.
+
+When BMS voltage register `109` is zero, all BMS measurements (including SOH)
+are marked unavailable. Some inverter firmware returns a default SOH of 100%
+when BMS communication is lost; that value is not presented as a valid
+measurement. A 100% SOH remains valid when BMS voltage is present.
 
 ## Connection troubleshooting
 

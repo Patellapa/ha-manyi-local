@@ -40,8 +40,21 @@ INVERTER_SENSORS = (
         device_class=SensorDeviceClass.VOLTAGE, state_class=SensorStateClass.MEASUREMENT,
     ),
     ManyiSensorDescription(
+        key="work_state", value_key="work_state", translation_key="work_state",
+    ),
+    ManyiSensorDescription(
+        key="grid_voltage", value_key="grid_voltage", translation_key="grid_voltage",
+        native_unit_of_measurement=UnitOfElectricPotential.VOLT,
+        device_class=SensorDeviceClass.VOLTAGE, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
         key="inverter_current", value_key="inverter_current",
         translation_key="inverter_current",
+        native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
+        device_class=SensorDeviceClass.CURRENT, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="grid_current", value_key="grid_current", translation_key="grid_current",
         native_unit_of_measurement=UnitOfElectricCurrent.AMPERE,
         device_class=SensorDeviceClass.CURRENT, state_class=SensorStateClass.MEASUREMENT,
     ),
@@ -51,10 +64,62 @@ INVERTER_SENSORS = (
         device_class=SensorDeviceClass.CURRENT, state_class=SensorStateClass.MEASUREMENT,
     ),
     ManyiSensorDescription(
+        key="inverter_power", value_key="inverter_power", translation_key="inverter_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="grid_power", value_key="grid_power", translation_key="grid_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
         key="ac_output_power", value_key="ac_output_power",
         translation_key="ac_output_power",
         native_unit_of_measurement=UnitOfPower.WATT,
         device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="inverter_apparent_power", value_key="inverter_apparent_power",
+        translation_key="inverter_apparent_power",
+        native_unit_of_measurement="VA", state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="grid_apparent_power", value_key="grid_apparent_power",
+        translation_key="grid_apparent_power",
+        native_unit_of_measurement="VA", state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="load_apparent_power", value_key="load_apparent_power",
+        translation_key="load_apparent_power",
+        native_unit_of_measurement="VA", state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="inverter_reactive_power", value_key="inverter_reactive_power",
+        translation_key="inverter_reactive_power",
+        native_unit_of_measurement="var", state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="grid_reactive_power", value_key="grid_reactive_power",
+        translation_key="grid_reactive_power",
+        native_unit_of_measurement="var", state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="load_reactive_power", value_key="load_reactive_power",
+        translation_key="load_reactive_power",
+        native_unit_of_measurement="var", state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="inverter_frequency", value_key="inverter_frequency",
+        translation_key="inverter_frequency",
+        native_unit_of_measurement="Hz",
+        device_class=SensorDeviceClass.FREQUENCY, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="grid_frequency", value_key="grid_frequency",
+        translation_key="grid_frequency",
+        native_unit_of_measurement="Hz",
+        device_class=SensorDeviceClass.FREQUENCY, state_class=SensorStateClass.MEASUREMENT,
     ),
     ManyiSensorDescription(
         key="inverter_temperature", value_key="inverter_temperature",
@@ -62,6 +127,60 @@ INVERTER_SENSORS = (
         native_unit_of_measurement=UnitOfTemperature.CELSIUS,
         device_class=SensorDeviceClass.TEMPERATURE,
         state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="transformer_temperature", value_key="transformer_temperature",
+        translation_key="transformer_temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="dc_radiator_temperature", value_key="dc_radiator_temperature",
+        translation_key="dc_radiator_temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE,
+        state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="rated_power", value_key="rated_power", translation_key="rated_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER,
+    ),
+    ManyiSensorDescription(
+        key="battery_charged_energy", value_key="battery_charged_energy",
+        translation_key="battery_charged_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    ManyiSensorDescription(
+        key="battery_discharged_energy", value_key="battery_discharged_energy",
+        translation_key="battery_discharged_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    ManyiSensorDescription(
+        key="grid_imported_energy", value_key="grid_imported_energy",
+        translation_key="grid_imported_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    ManyiSensorDescription(
+        key="grid_exported_energy", value_key="grid_exported_energy",
+        translation_key="grid_exported_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    ManyiSensorDescription(
+        key="load_energy", value_key="load_energy", translation_key="load_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+    ManyiSensorDescription(
+        key="self_use_energy", value_key="self_use_energy",
+        translation_key="self_use_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
     ),
 )
 
@@ -85,6 +204,11 @@ MPPT_SENSORS = (
         key="charger_power", translation_key="charger_power",
         native_unit_of_measurement=UnitOfPower.WATT,
         device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="accumulated_energy", translation_key="accumulated_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
     ),
     ManyiSensorDescription(
         key="estimated_output_power", translation_key="estimated_output_power",
@@ -125,6 +249,12 @@ BATTERY_SENSORS = (
         device_class=SensorDeviceClass.CURRENT, state_class=SensorStateClass.MEASUREMENT,
     ),
     ManyiSensorDescription(
+        key="bms_battery_temperature", value_key="bms_battery_temperature",
+        translation_key="bms_battery_temperature",
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        device_class=SensorDeviceClass.TEMPERATURE, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
         key="bms_soc", value_key="bms_soc", translation_key="bms_soc",
         native_unit_of_measurement=PERCENTAGE,
         device_class=SensorDeviceClass.BATTERY, state_class=SensorStateClass.MEASUREMENT,
@@ -140,6 +270,22 @@ BATTERY_SENSORS = (
         device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT,
     ),
 )
+
+TOTAL_SENSORS = (
+    ManyiSensorDescription(
+        key="pv_total_charger_power", value_key="pv_total_charger_power",
+        translation_key="pv_total_charger_power",
+        native_unit_of_measurement=UnitOfPower.WATT,
+        device_class=SensorDeviceClass.POWER, state_class=SensorStateClass.MEASUREMENT,
+    ),
+    ManyiSensorDescription(
+        key="pv_cumulative_energy", value_key="pv_cumulative_energy",
+        translation_key="pv_cumulative_energy",
+        native_unit_of_measurement="kWh", device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL_INCREASING,
+    ),
+)
+
 
 SETTING_SENSORS = tuple(
     ManyiSensorDescription(
@@ -181,7 +327,7 @@ async def async_setup_entry(
             )
         entities.extend(
             ManyiSensor(hub, config, description)
-            for description in BATTERY_SENSORS + SETTING_SENSORS
+            for description in BATTERY_SENSORS + TOTAL_SENSORS + SETTING_SENSORS
         )
     async_add_entities(entities)
 
